@@ -38,7 +38,7 @@ The packages are direct downloads, without a publisher signature or a Flathub li
 
 `release/` is local, untracked build output of whichever machine built last, so it can lag behind (on one machine it
 still held 0.2.3 on 2026-11-16). The published state is the GitHub release (`gh release view --json assets`) and
-ExportHub's `src/data/seatsketch-release.json`; both list 0.2.4.
+ExportHub's `src/data/seatsketch-release.json`; both list 0.2.5.
 The project's own code is MIT, Copyright PixelCursor; packages contain library and font notices.
 
 ## Release rhythm
@@ -61,3 +61,13 @@ Do not count those attempts as a successful Flatpak runtime test.
 The maintainer accepted this Flatpak status on 2026-11-10; the separate launch check is no
 longer tracked as an open task. That is a decision, not evidence of an additional successful
 runtime test.
+
+### 0.2.5 validation (2026-12-19)
+
+Lint/type checks, unit tests and browser tests passed in `npm run check`. `npm run release:all`
+stops at `test:desktop` when it runs on a real Wayland desktop (the window stays occluded and
+`open-settings` is never "stable"); that is the environment, not the app. Run the step as described
+above under `xvfb-run` instead: the packaged integration test passed against the unpacked build and
+against the extracted AppImage (`SEATSKETCH_TEST_EXECUTABLE=.build/appimage-test/squashfs-root/seatsketch-studio`),
+then `npm run verify:release`. Remote SHA-256 checks on the download server passed. The Flatpak was
+built and archive-checked only, and Windows was checked for PE/archive structure, as before.
